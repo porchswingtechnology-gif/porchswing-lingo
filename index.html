@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porchswing Lingo — Learn the Lingo Your Grandkids Speak</title>
+<meta name="description" content="Porchswing Lingo helps seniors learn modern slang, tech terms, texting abbreviations, and social media lingo with fun flashcards and quizzes. New words added monthly. Free from Porchswing Technology.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --porch-green: #2D7A4A;
+  --porch-dark: #1A5C35;
+  --porch-light: #E8F5EC;
+  --wood: #8B6914;
+  --wood-light: #FFF8E7;
+  --cream: #FDFAF3;
+  --charcoal: #2A2A2A;
+  --text: #333;
+  --muted: #777;
+  --white: #fff;
+  --orange: #D4842A;
+  --blue: #3B7DD8;
+  --purple: #7B5EA7;
+  --red: #D94040;
+  --radius: 20px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes pop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.fade-up { animation: fadeUp 0.8s ease both; }
+.fade-up-2 { animation: fadeUp 0.8s 0.15s ease both; }
+.fade-up-3 { animation: fadeUp 0.8s 0.3s ease both; }
+.fade-up-4 { animation: fadeUp 0.8s 0.45s ease both; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(253,250,243,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(45,122,74,0.08); padding: 14px 0;
+}
+.nav-inner { max-width: 1000px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-family: 'Fraunces', serif; font-size: 22px; color: var(--porch-green); text-decoration: none; font-weight: 700; }
+.nav-logo span { color: var(--wood); }
+.nav-cta {
+  background: var(--porch-green); color: white; padding: 10px 28px; border-radius: 50px;
+  text-decoration: none; font-weight: 700; font-size: 15px; transition: all 0.3s; border: none; cursor: pointer;
+}
+.nav-cta:hover { background: var(--porch-dark); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; padding: 120px 24px 80px;
+  background: radial-gradient(ellipse at 30% 40%, rgba(45,122,74,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 60%, rgba(212,132,42,0.06) 0%, transparent 50%),
+              var(--cream);
+}
+.hero-inner { max-width: 1000px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.hero-content { max-width: 480px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--wood-light); color: var(--wood); padding: 6px 16px; border-radius: 50px;
+  font-size: 13px; font-weight: 700; margin-bottom: 20px;
+}
+
+h1 { font-family: 'Fraunces', serif; font-size: clamp(36px, 5vw, 52px); line-height: 1.1; color: var(--charcoal); margin-bottom: 16px; }
+h1 em { font-style: normal; color: var(--porch-green); }
+.hero-sub { font-size: 18px; line-height: 1.65; color: var(--muted); margin-bottom: 32px; font-weight: 400; }
+
+.hero-cta-group { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 36px; background: var(--porch-green); color: white; border: none; border-radius: 16px;
+  font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.3s; text-decoration: none;
+}
+.btn-primary:hover { background: var(--porch-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,122,74,0.2); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 16px 28px; background: white; color: var(--porch-green); border: 2px solid var(--porch-green); border-radius: 16px;
+  font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.3s; text-decoration: none;
+}
+.btn-secondary:hover { background: var(--porch-light); transform: translateY(-2px); }
+
+.hero-stats { display: flex; gap: 28px; }
+.hero-stat-item { text-align: center; }
+.hero-stat-num { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 900; color: var(--porch-green); }
+.hero-stat-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* FLOATING CARDS */
+.hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 420px; }
+
+.floating-card {
+  position: absolute;
+  background: white;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  text-align: center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.fc-1 { top: 0; left: 10%; animation-delay: 0s; border-left: 4px solid var(--orange); }
+.fc-2 { top: 80px; right: 5%; animation-delay: 0.8s; border-left: 4px solid var(--blue); }
+.fc-3 { top: 200px; left: 5%; animation-delay: 1.6s; border-left: 4px solid var(--purple); }
+.fc-4 { top: 300px; right: 10%; animation-delay: 0.4s; border-left: 4px solid var(--red); }
+.fc-5 { top: 160px; left: 35%; animation-delay: 1.2s; border-left: 4px solid var(--porch-green); z-index: 2; }
+
+.fc-word { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; color: var(--charcoal); margin-bottom: 4px; }
+.fc-def { font-size: 13px; color: var(--muted); font-weight: 500; max-width: 180px; }
+.fc-cat { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+.fc-cat-slang { color: var(--orange); }
+.fc-cat-tech { color: var(--blue); }
+.fc-cat-text { color: var(--purple); }
+.fc-cat-social { color: var(--red); }
+.fc-cat-green { color: var(--porch-green); }
+
+/* CATEGORIES */
+.categories { padding: 80px 24px; background: white; }
+.categories-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.section-label { font-size: 12px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wood); margin-bottom: 10px; }
+.section-title { font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 40px); color: var(--charcoal); margin-bottom: 12px; }
+.section-sub { font-size: 17px; color: var(--muted); font-weight: 400; line-height: 1.6; max-width: 550px; margin: 0 auto 48px; }
+
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.cat-card {
+  border-radius: 16px; padding: 28px 20px; text-align: center; transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer; border: 2px solid transparent;
+}
+.cat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.06); }
+.cat-slang { background: #FFF5E8; border-color: rgba(212,132,42,0.15); }
+.cat-tech { background: #EBF2FF; border-color: rgba(59,125,216,0.15); }
+.cat-texting { background: #F3EEFF; border-color: rgba(123,94,167,0.15); }
+.cat-social { background: #FFEBEB; border-color: rgba(217,64,64,0.15); }
+.cat-card-emoji { font-size: 36px; margin-bottom: 12px; }
+.cat-card h3 { font-size: 16px; font-weight: 800; color: var(--charcoal); margin-bottom: 4px; }
+.cat-card p { font-size: 13px; color: var(--muted); font-weight: 500; }
+.cat-card .cat-count { font-size: 12px; font-weight: 800; margin-top: 8px; padding: 3px 12px; border-radius: 20px; display: inline-block; }
+.cat-slang .cat-count { background: var(--orange); color: white; }
+.cat-tech .cat-count { background: var(--blue); color: white; }
+.cat-texting .cat-count { background: var(--purple); color: white; }
+.cat-social .cat-count { background: var(--red); color: white; }
+
+/* HOW IT WORKS */
+.how { padding: 80px 24px; background: var(--cream); }
+.how-inner { max-width: 800px; margin: 0 auto; }
+.how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.how-step { text-align: center; }
+.how-step-icon {
+  width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center; font-size: 32px;
+  background: white; box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+.how-step h3 { font-size: 16px; font-weight: 800; color: var(--charcoal); margin-bottom: 6px; }
+.how-step p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* MONTHLY UPDATE */
+.monthly {
+  padding: 60px 24px;
+  background: linear-gradient(135deg, var(--porch-green), var(--porch-dark));
+  text-align: center;
+}
+.monthly-inner { max-width: 600px; margin: 0 auto; }
+.monthly h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 36px); color: white; margin-bottom: 12px; }
+.monthly p { color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1.6; margin-bottom: 28px; }
+.monthly .btn-primary { background: white; color: var(--porch-green); }
+.monthly .btn-primary:hover { background: var(--porch-light); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+/* ABOUT */
+.about { padding: 80px 24px; background: white; }
+.about-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+.about-logo { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 900; color: var(--porch-green); margin-bottom: 16px; }
+.about-logo span { color: var(--wood); }
+.about p { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+.about a { color: var(--porch-green); text-decoration: none; font-weight: 700; }
+.about a:hover { text-decoration: underline; }
+
+footer { padding: 32px 24px; background: var(--charcoal); text-align: center; }
+footer p { font-size: 13px; color: rgba(255,255,255,0.4); }
+footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-content { max-width: 100%; }
+  .hero-visual { min-height: 360px; margin-top: 20px; }
+  .hero-cta-group { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .cat-grid { grid-template-columns: 1fr 1fr; }
+  .how-steps { grid-template-columns: 1fr; gap: 24px; }
+  .floating-card { padding: 14px 18px; }
+  .fc-word { font-size: 18px; }
+  .fc-def { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Porchswing <span>Lingo</span></a>
+    <a href="/app" class="nav-cta">Start Learning</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge fade-up">Free from Porchswing Technology</div>
+      <h1 class="fade-up-2">Learn the lingo <em>your grandkids speak</em></h1>
+      <p class="hero-sub fade-up-3">Porchswing Lingo teaches you modern slang, tech terms, texting abbreviations, and social media lingo with fun flashcards and quizzes. New words added every month so you're always in the loop.</p>
+      <div class="hero-cta-group fade-up-4">
+        <a href="/app" class="btn-primary">Start Learning — It's Free</a>
+        <a href="#categories" class="btn-secondary">See the Words</a>
+      </div>
+      <div class="hero-stats fade-up-4">
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">100+</div>
+          <div class="hero-stat-label">Words</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">4</div>
+          <div class="hero-stat-label">Categories</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">2</div>
+          <div class="hero-stat-label">Modes</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card fc-1">
+        <div class="fc-cat fc-cat-slang">Slang</div>
+        <div class="fc-word">No Cap</div>
+        <div class="fc-def">Not lying, for real</div>
+      </div>
+      <div class="floating-card fc-2">
+        <div class="fc-cat fc-cat-tech">Tech</div>
+        <div class="fc-word">Phishing</div>
+        <div class="fc-def">A scam trying to steal your info</div>
+      </div>
+      <div class="floating-card fc-5">
+        <div class="fc-cat fc-cat-green">New this month</div>
+        <div class="fc-word">Rizz</div>
+        <div class="fc-def">Charm or charisma</div>
+      </div>
+      <div class="floating-card fc-3">
+        <div class="fc-cat fc-cat-text">Texting</div>
+        <div class="fc-word">SMH</div>
+        <div class="fc-def">Shaking My Head</div>
+      </div>
+      <div class="floating-card fc-4">
+        <div class="fc-cat fc-cat-social">Social Media</div>
+        <div class="fc-word">Viral</div>
+        <div class="fc-def">Seen by millions of people</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="categories-inner">
+    <div class="section-label">Categories</div>
+    <h2 class="section-title">Four categories. One mission.</h2>
+    <p class="section-sub">Whether your grandkids are texting you "NGL that's bussin'" or your internet provider is talking about "bandwidth," we've got you covered.</p>
+    <div class="cat-grid">
+      <div class="cat-card cat-slang" onclick="window.location.href='/app'">
+        <div class="cat-card-emoji">&#129321;</div>
+        <h3>Younger generation slang</h3>
+        <p>Bussin', no cap, slay, rizz, and more</p>
+        <div class="cat-count">28 words</div>
+      </div>
+      <div class="cat-card cat-tech" onclick="window.location.href='/app'">
+        <div class="cat-card-emoji">&#128187;</div>
+        <h3>Tech lingo</h3>
+        <p>Cloud, phishing, VPN, cookies, and more</p>
+        <div class="cat-count">26 words</div>
+      </div>
+      <div class="cat-card cat-texting" onclick="window.location.href='/app'">
+        <div class="cat-card-emoji">&#128172;</div>
+        <h3>Texting abbreviations</h3>
+        <p>LOL, BRB, FOMO, IYKYK, and more</p>
+        <div class="cat-count">25 words</div>
+      </div>
+      <div class="cat-card cat-social" onclick="window.location.href='/app'">
+        <div class="cat-card-emoji">&#128241;</div>
+        <h3>Social media terms</h3>
+        <p>Reels, stories, algorithm, FYP, and more</p>
+        <div class="cat-count">25 words</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="section-label" style="text-align:center">How it works</div>
+    <h2 class="section-title" style="text-align:center;margin:0 auto 8px">Simple as a Sunday morning</h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto">No downloads. No accounts. No confusion. Just open and learn.</p>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-icon">&#127183;</div>
+        <h3>Flip through flashcards</h3>
+        <p>See the word, tap to reveal the definition and a real-world example of how it's used</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">&#129504;</div>
+        <h3>Test yourself with quizzes</h3>
+        <p>Switch to quiz mode and see how many you can get right. Four choices, instant feedback</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">&#128197;</div>
+        <h3>New words every month</h3>
+        <p>We add fresh slang and tech terms monthly so you're always up to date with what's new</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="monthly">
+  <div class="monthly-inner">
+    <h2>New words drop every month</h2>
+    <p>Language moves fast. We keep up so you don't have to. Every month, Porchswing Lingo adds the latest slang, tech terms, and abbreviations — so you're never behind in a conversation with your grandkids, your doctor, or your internet provider.</p>
+    <a href="/app" class="btn-primary">Start Learning Now</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-logo">Porchswing <span>Lingo</span></div>
+    <p>Porchswing Lingo is built by <a href="https://porchswingtechnology.com">Porchswing Technology</a>, the in-home technology assistance company that's been helping seniors bridge the gap with technology since 2017. We've helped over 1,100 clients across California, Nevada, and Utah — and we built this because our clients kept asking us what these words mean.</p>
+    <p>Have a word you want us to add? Email us at <a href="/cdn-cgi/l/email-protection#84c7ebeaf0e5e7f0c4d4ebf6e7ecf7f3edeae3d0e1e7ecaae7ebe9"><span class="__cf_email__" data-cfemail="35765a5b4154564175655a47565d46425c5b526150565d1b565a58">[email&#160;protected]</span></a></p>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Porchswing Lingo by <a href="https://porchswingtechnology.com">Porchswing Technology</a>. All rights reserved.</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.ta
