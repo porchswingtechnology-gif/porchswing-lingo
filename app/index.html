@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porchswing Lingo — Learn the Lingo!</title>
+<meta name="description" content="Porchswing Lingo helps seniors learn modern slang, tech terms, texting abbreviations, and social media lingo with fun flashcards and quizzes.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --porch-green: #2D7A4A;
+  --porch-dark: #1A5C35;
+  --porch-light: #E8F5EC;
+  --wood: #8B6914;
+  --wood-light: #FFF8E7;
+  --cream: #FDFAF3;
+  --charcoal: #2A2A2A;
+  --text: #333;
+  --muted: #777;
+  --white: #FFFFFF;
+  --red: #D94040;
+  --blue: #3B7DD8;
+  --purple: #7B5EA7;
+  --orange: #D4842A;
+  --radius: 20px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+header {
+  background: var(--porch-green);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.logo span { color: var(--wood-light); font-weight: 900; }
+
+.streak-badge {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* NAV TABS */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--white);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-tab {
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s;
+  border: 2px solid transparent;
+  background: var(--cream);
+  color: var(--muted);
+}
+
+.nav-tab:hover { border-color: var(--porch-green); color: var(--porch-green); }
+.nav-tab.active { background: var(--porch-green); color: white; border-color: var(--porch-green); }
+
+.nav-tab[data-cat="slang"] .tab-dot { background: var(--orange); }
+.nav-tab[data-cat="tech"] .tab-dot { background: var(--blue); }
+.nav-tab[data-cat="texting"] .tab-dot { background: var(--purple); }
+.nav-tab[data-cat="social"] .tab-dot { background: var(--red); }
+
+.tab-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* MODE TOGGLE */
+.mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.mode-btn {
+  padding: 10px 24px;
+  border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid var(--porch-green);
+  background: white;
+  color: var(--porch-green);
+  transition: all 0.2s;
+}
+
+.mode-btn.active { background: var(--porch-green); color: white; }
+
+/* MAIN CONTENT AREA */
+.main { max-width: 600px; margin: 0 auto; padding: 0 16px 100px; }
+
+/* AD ZONE */
+.ad-zone {
+  background: #F0F0F0;
+  border: 2px dashed #CCC;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  margin: 16px 0;
+  font-size: 13px;
+  color: #999;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FLASHCARD */
+.card-container {
+  perspective: 1000px;
+  margin: 8px 0 16px;
+}
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+  border-radius: var(--radius);
+}
+
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.card-front {
+  background: var(--white);
+  border: 3px solid var(--porch-light);
+}
+
+.card-back {
+  background: var(--porch-green);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.card-category {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.cat-slang { background: #FFF0E0; color: var(--orange); }
+.cat-tech { background: #E0EDFF; color: var(--blue); }
+.cat-texting { background: #F0E8FF; color: var(--purple); }
+.cat-social { background: #FFE8E8; color: var(--red); }
+
+.card-back .card-category { background: rgba(255,255,255,0.15); color: white; }
+
+.card-word {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: 900;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.card-back .card-word { color: white; font-size: clamp(24px, 5vw, 32px); }
+
+.card-hint {
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.card-definition {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.card-example {
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.85;
+  font-style: italic;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  width: 100%;
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: 16px;
+  font-size: 13px;
+  opacity: 0.4;
+  font-weight: 500;
+}
+
+/* CARD NAVIGATION */
+.card-nav {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.nav-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.nav-btn:active { transform: scale(0.95); }
+
+.btn-prev { background: var(--white); color: var(--text); border: 2px solid #E0E0E0; }
+.btn-prev:hover { border-color: var(--porch-green); }
+.btn-knew { background: var(--porch-green); color: white; }
+.btn-knew:hover { background: var(--porch-dark); }
+.btn-learn { background: var(--orange); color: white; }
+.btn-learn:hover { background: #B8711E; }
+.btn-next { background: var(--white); color: var(--text); border: 2px solid #E0E0E0; }
+.btn-next:hover { border-color: var(--porch-green); }
+
+.nav-labels {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.nav-labels span { width: 56px; text-align: center; }
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #E8E8E8;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--porch-green), #5CBF7B);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* QUIZ MODE */
+.quiz-container { display: none; }
+
+.quiz-question {
+  background: white;
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  box-shadow: var(--shadow);
+  margin: 8px 0 16px;
+  text-align: center;
+}
+
+.quiz-prompt {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.quiz-word {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 7vw, 44px);
+  font-weight: 900;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-option {
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 2px solid #E8E8E8;
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.quiz-option:hover { border-color: var(--porch-green); background: var(--porch-light); }
+.quiz-option.correct { border-color: var(--porch-green); background: var(--porch-light); color: var(--porch-dark); }
+.quiz-option.wrong { border-color: var(--red); background: #FFE8E8; color: var(--red); }
+.quiz-option.disabled { pointer-events: none; opacity: 0.6; }
+
+.quiz-result {
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 16px;
+  display: none;
+}
+
+.quiz-result.show { display: block; }
+.quiz-result.correct-result { background: var(--porch-light); color: var(--porch-dark); }
+.quiz-result.wrong-result { background: #FFE8E8; color: var(--red); }
+
+.quiz-next-btn {
+  display: none;
+  margin: 16px auto 0;
+  padding: 14px 36px;
+  border-radius: 14px;
+  border: none;
+  background: var(--porch-green);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quiz-next-btn:hover { background: var(--porch-dark); }
+
+.quiz-score {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* NEW THIS MONTH BADGE */
+.new-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: var(--orange);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* FOOTER */
+.app-footer {
+  text-align: center;
+  padding: 32px 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.app-footer a { color: var(--porch-green); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .card-face { padding: 28px 20px; }
+  .card-nav { gap: 10px; }
+  .nav-btn { width: 50px; height: 50px; font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" style="text-decoration:none"><div class="logo">Porchswing <span>Lingo</span></div></a>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="/" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:13px;font-weight:600">Home</a>
+    <div class="streak-badge" id="streakBadge">&#128293; 0 learned</div>
+  </div>
+</header>
+
+<div class="nav-tabs" id="navTabs">
+  <div class="nav-tab active" data-cat="all" onclick="setCategory('all')">All</div>
+  <div class="nav-tab" data-cat="slang" onclick="setCategory('slang')"><span class="tab-dot" style="background:#D4842A"></span>Slang</div>
+  <div class="nav-tab" data-cat="tech" onclick="setCategory('tech')"><span class="tab-dot" style="background:#3B7DD8"></span>Tech</div>
+  <div class="nav-tab" data-cat="texting" onclick="setCategory('texting')"><span class="tab-dot" style="background:#7B5EA7"></span>Texting</div>
+  <div class="nav-tab" data-cat="social" onclick="setCategory('social')"><span class="tab-dot" style="background:#D94040"></span>Social Media</div>
+</div>
+
+<div class="mode-toggle">
+  <button class="mode-btn active" id="flashcardMode" onclick="setMode('flashcard')">&#127183; Flashcards</button>
+  <button class="mode-btn" id="quizMode" onclick="setMode('quiz')">&#129504; Quiz Me</button>
+</div>
+
+<div class="main">
+  <!-- AD ZONE TOP — Replace the div below with your Google AdSense code -->
+  <!--
+    HOW TO SET UP ADS:
+    1. Go to adsense.google.com and sign up (free)
+    2. Add your site URL and verify ownership
+    3. Once approved, go to Ads > By ad unit > Display ads
+    4. Name it "Porchswing Lingo Top" and copy the code
+    5. Replace the <div class="ad-zone"> below with the AdSense <script> code
+    6. Do the same for the bottom ad zone
+    
+    NOTE: Google typically takes 1-14 days to review and approve your site.
+    The gray placeholder boxes will show until you add the real ad code.
+  -->
+  <div class="ad-zone" id="adTop">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <!-- FLASHCARD MODE -->
+  <div id="flashcardContainer">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">Card 1 of 40</div>
+
+    <div class="card-container" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front" id="cardFront">
+          <div class="card-category cat-slang" id="frontCat">Slang</div>
+          <div class="card-word" id="frontWord">Bussin'</div>
+          <div class="card-hint" id="frontHint">Tap to see definition</div>
+          <div class="tap-hint">Tap card to flip</div>
+        </div>
+        <div class="card-face card-back" id="cardBack">
+          <div class="card-category" id="backCat">Slang</div>
+          <div class="card-word" id="backWord">Bussin'</div>
+          <div class="card-definition" id="backDef">Really good, usually describing food</div>
+          <div class="card-example" id="backExample">"This mac and cheese is bussin'!" — means it's delicious.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-nav">
+      <button class="nav-btn btn-prev" onclick="prevCard()" title="Previous">&#8592;</button>
+      <button class="nav-btn btn-learn" onclick="markLearning()" title="Still learning">&#128218;</button>
+      <button class="nav-btn btn-knew" onclick="markKnew()" title="Got it!">&#10003;</button>
+      <button class="nav-btn btn-next" onclick="nextCard()" title="Next">&#8594;</button>
+    </div>
+    <div class="nav-labels">
+      <span>Back</span>
+      <span>Learning</span>
+      <span>Got it!</span>
+      <span>Next</span>
+    </div>
+  </div>
+
+  <!-- QUIZ MODE -->
+  <div class="quiz-container" id="quizContainer">
+    <div class="quiz-score" id="quizScore">Score: 0 / 0</div>
+    <div class="quiz-question">
+      <div class="quiz-prompt">What does this mean?</div>
+      <div class="quiz-word" id="quizWord">Bussin'</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-result" id="quizResult"></div>
+      <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuizQuestion()">Next Question &#8594;</button>
+    </div>
+  </div>
+
+  <!-- AD ZONE BOTTOM -->
+  <div class="ad-zone" id="adBottom">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</div>
+
+<div class="app-footer">
+  <p><strong><a href="/">Porchswing Lingo</a></strong> by <a href="https://porchswingtechnology.com">Porchswing Technology</a></p>
+  <p style="margin-top:4px">New words added monthly! &nbsp;|&nbsp; <a href="mailto:Contact@PorchswingTech.com">Suggest a word</a></p>
+</div>
+
+<script>
+// ============================================================
+// LINGO DATABASE
+// Add new words monthly — just add objects to the arrays below
+// ============================================================
+
+const LINGO = {
+  slang: [
+    { word: "Bussin'", def: "Really good, especially food", example: '"This mac and cheese is bussin\'!" — means it tastes amazing.', isNew: false },
+    { word: "No Cap", def: "Not lying, for real, telling the truth", example: '"That movie was great, no cap." — means they genuinely mean it.', isNew: false },
+    { word: "Slay", def: "To do something exceptionally well", example: '"You slayed that presentation!" — means you did an amazing job.', isNew: false },
+    { word: "Bet", def: "Okay, sounds good, agreement", example: '"Want to grab dinner?" "Bet." — means yes, I\'m in.', isNew: false },
+    { word: "Salty", def: "Bitter, upset, or annoyed about something", example: '"He\'s salty because his team lost." — means he\'s upset about it.', isNew: false },
+    { word: "Ghost", def: "To suddenly stop responding to messages", example: '"She ghosted me after our second date." — means she stopped all contact.', isNew: false },
+    { word: "Vibe", def: "A feeling, energy, or atmosphere", example: '"This coffee shop has a good vibe." — means it has a nice atmosphere.', isNew: false },
+    { word: "Lit", def: "Amazing, exciting, really fun", example: '"The party was lit!" — means it was a great time.', isNew: false },
+    { word: "Flex", def: "To show off something you\'re proud of", example: '"Nice car — way to flex." — means they\'re showing it off.', isNew: false },
+    { word: "Tea", def: "Gossip or juicy information", example: '"Spill the tea!" — means tell me the gossip.', isNew: false },
+    { word: "GOAT", def: "Greatest Of All Time", example: '"Tom Brady is the GOAT." — means the greatest football player ever.', isNew: false },
+    { word: "Lowkey", def: "Slightly, secretly, or quietly", example: '"I lowkey love that show." — means they like it but don\'t advertise it.', isNew: false },
+    { word: "Highkey", def: "Openly, very much, not hiding it", example: '"I highkey need a vacation." — means they really need one and aren\'t shy about it.', isNew: false },
+    { word: "Shook", def: "Shocked, surprised, or overwhelmed", example: '"I was shook when I heard the news." — means they were really surprised.', isNew: false },
+    { word: "Clap Back", def: "A quick, sharp, witty response to criticism", example: '"She clapped back at the haters." — means she responded cleverly to critics.', isNew: false },
+    { word: "Throw Shade", def: "To subtly disrespect or criticize someone", example: '"She threw shade at his cooking." — means she made a sly negative comment.', isNew: false },
+    { word: "Hits Different", def: "Something feels especially meaningful or impactful", example: '"Coffee on a rainy morning hits different." — means it feels extra special.', isNew: false },
+    { word: "Caught in 4K", def: "Caught red-handed with undeniable proof", example: '"He said he was sick but was at the game — caught in 4K." — means there\'s clear evidence.', isNew: false },
+    { word: "Receipts", def: "Proof or evidence of something someone said or did", example: '"I have the receipts!" — means I have screenshots or proof.', isNew: false },
+    { word: "Glow Up", def: "A major positive transformation in appearance or life", example: '"She had a serious glow up." — means she looks or is doing much better than before.', isNew: false },
+    { word: "Sus", def: "Suspicious or shady, not trustworthy", example: '"That email looks sus." — means it seems suspicious, don\'t trust it.', isNew: false },
+    { word: "Sending Me", def: "Something so funny it\'s making you lose it", example: '"That video is sending me." — means it\'s hilariously funny.', isNew: false },
+    { word: "Drip", def: "Stylish outfit or fashion sense", example: '"That jacket is drip." — means it looks really stylish.', isNew: true },
+    { word: "Rizz", def: "Charm or ability to attract someone", example: '"He\'s got rizz." — means he\'s naturally charming.', isNew: true },
+    { word: "Ate", def: "Did something perfectly, nailed it", example: '"She ate that performance." — means she absolutely killed it.', isNew: true },
+    { word: "Understood the Assignment", def: "Did exactly what was needed, perfectly executed", example: '"Her outfit? She understood the assignment." — means she nailed the look.', isNew: true },
+    { word: "Main Character", def: "Someone acting like the star of their own movie", example: '"She\'s giving main character energy." — means she\'s living confidently like a movie star.', isNew: true },
+    { word: "Rent Free", def: "Can\'t stop thinking about something", example: '"That song is living in my head rent free." — means they can\'t get it out of their head.', isNew: true },
+  ],
+  tech: [
+    { word: "The Cloud", def: "Online storage and computing — your files are saved on the internet, not just your device", example: '"Your photos are backed up to the cloud." — means they\'re saved online, safe even if your phone breaks.', isNew: false },
+    { word: "Phishing", def: "A scam email or message that tries to steal your personal information", example: '"Don\'t click that link, it\'s phishing." — means it\'s a fake message trying to trick you.', isNew: false },
+    { word: "Browser", def: "The app you use to visit websites (Safari, Chrome, Firefox)", example: '"Open your browser and go to Google." — means open the app you use for the internet.', isNew: false },
+    { word: "Wi-Fi", def: "Wireless internet connection in your home or a public place", example: '"Are you connected to Wi-Fi?" — means is your device using the wireless internet.', isNew: false },
+    { word: "Bluetooth", def: "Wireless technology that connects nearby devices to each other", example: '"Connect your headphones via Bluetooth." — means link them wirelessly.', isNew: false },
+    { word: "Router", def: "The box in your home that creates your Wi-Fi network", example: '"Try restarting the router." — means unplug the internet box and plug it back in.', isNew: false },
+    { word: "Screenshot", def: "A picture of what\'s currently on your screen", example: '"Take a screenshot and send it to me." — means capture your screen as a photo.', isNew: false },
+    { word: "App", def: "A program on your phone or tablet that does a specific thing", example: '"Download the banking app." — means install the program for your bank on your phone.', isNew: false },
+    { word: "Update", def: "A newer version of your software that fixes problems or adds features", example: '"Your phone needs an update." — means there\'s a new version ready to install.', isNew: false },
+    { word: "Streaming", def: "Watching or listening to content live over the internet (not downloaded)", example: '"We\'re streaming the movie on Netflix." — means watching it online, not from a DVD.', isNew: false },
+    { word: "Malware", def: "Bad software designed to harm your computer or steal your data", example: '"Your computer might have malware." — means harmful software may be installed.', isNew: false },
+    { word: "Firewall", def: "A security system that blocks unauthorized access to your computer or network", example: '"The firewall blocked that website." — means your security settings prevented access.', isNew: false },
+    { word: "Cache", def: "Temporary stored data that helps websites and apps load faster", example: '"Try clearing your cache." — means delete the temporary files so things reload fresh.', isNew: false },
+    { word: "Bandwidth", def: "How much data your internet connection can handle at once", example: '"We don\'t have enough bandwidth for video calls." — means the internet is too slow.', isNew: false },
+    { word: "Cookies", def: "Small files websites save on your computer to remember your preferences", example: '"This site wants to use cookies." — means it wants to save data to remember you next time.', isNew: false },
+    { word: "Spam", def: "Unwanted junk messages, usually email, often from scammers or advertisers", example: '"Check your spam folder." — means look in the junk mail section of your email.', isNew: false },
+    { word: "Hard Drive", def: "The part of your computer that permanently stores all your files and programs", example: '"Your hard drive is almost full." — means you\'re running out of storage space.', isNew: false },
+    { word: "USB", def: "A rectangular plug used to connect devices like flash drives, printers, and chargers", example: '"Plug the USB into your computer." — means connect the cable or drive to the rectangular port.', isNew: false },
+    { word: "Download", def: "Copying a file from the internet to your device", example: '"Download the PDF." — means save the file from the website to your computer.', isNew: false },
+    { word: "Upload", def: "Sending a file from your device to the internet", example: '"Upload your photo to Facebook." — means send the picture from your phone to the website.', isNew: false },
+    { word: "Backup", def: "A copy of your files kept safe in case the originals are lost", example: '"Do you have a backup?" — means do you have a spare copy saved somewhere.', isNew: false },
+    { word: "URL", def: "The web address you type to visit a website (like google.com)", example: '"Type the URL into your browser." — means enter the website address.', isNew: false },
+    { word: "VPN", def: "Virtual Private Network — a tool that makes your internet connection more private and secure", example: '"Use a VPN on public Wi-Fi." — means protect your connection at coffee shops.', isNew: true },
+    { word: "Two-Factor", def: "An extra security step where you get a code on your phone to log in", example: '"Set up two-factor on your email." — means add extra protection beyond just your password.', isNew: true },
+    { word: "AI", def: "Artificial Intelligence — computer programs that can think, learn, and make decisions", example: '"The app uses AI to plan your meals." — means a smart program does the thinking for you.', isNew: true },
+    { word: "QR Code", def: "A square barcode you scan with your phone camera to open a link or info", example: '"Scan the QR code on the menu." — means point your camera at the square to see the menu.', isNew: true },
+  ],
+  texting: [
+    { word: "LOL", def: "Laugh Out Loud — something is funny", example: '"My cat fell off the couch LOL" — means they thought it was funny.', isNew: false },
+    { word: "BRB", def: "Be Right Back — stepping away for a moment", example: '"BRB, doorbell rang." — means they\'ll return shortly.', isNew: false },
+    { word: "SMH", def: "Shaking My Head — disappointed or disapproving", example: '"He forgot our anniversary again, SMH." — means they\'re disappointed.', isNew: false },
+    { word: "TBH", def: "To Be Honest", example: '"TBH, I didn\'t love the movie." — means they\'re being candid.', isNew: false },
+    { word: "IMO", def: "In My Opinion", example: '"IMO, the book was better." — means that\'s their personal take.', isNew: false },
+    { word: "FOMO", def: "Fear Of Missing Out", example: '"I have FOMO seeing everyone at the party." — means they wish they were there.', isNew: false },
+    { word: "DM", def: "Direct Message — a private message on social media", example: '"Send me a DM." — means message me privately.', isNew: false },
+    { word: "IRL", def: "In Real Life — as opposed to online", example: '"We finally met IRL." — means they met face to face.', isNew: false },
+    { word: "NGL", def: "Not Gonna Lie", example: '"NGL, that pie was the best I\'ve ever had." — means they\'re being completely honest.', isNew: false },
+    { word: "OMG", def: "Oh My God — expressing surprise or excitement", example: '"OMG, did you see that?!" — means they\'re shocked or excited.', isNew: false },
+    { word: "LMAO", def: "Laughing My A** Off — something is extremely funny", example: '"That joke had me LMAO." — means it was hilarious.', isNew: false },
+    { word: "ROFL", def: "Rolling On the Floor Laughing — something is so funny you can\'t handle it", example: '"I was ROFL at that video." — means they found it incredibly funny.', isNew: false },
+    { word: "BTW", def: "By The Way — introducing an extra thought", example: '"BTW, dinner is at 7." — means as a side note.', isNew: false },
+    { word: "FYI", def: "For Your Information — sharing useful info", example: '"FYI, the store closes at 9." — means just so you know.', isNew: false },
+    { word: "IDK", def: "I Don\'t Know", example: '"What should we eat? IDK." — means they\'re not sure.', isNew: false },
+    { word: "TMI", def: "Too Much Information — someone shared something too personal", example: '"That was TMI!" — means they shared more than anyone needed to hear.', isNew: false },
+    { word: "GOAT", def: "Greatest Of All Time", example: '"Grandma\'s cookies? GOAT." — means the best ever.', isNew: false },
+    { word: "ETA", def: "Estimated Time of Arrival — when will you get here", example: '"What\'s your ETA?" — means when do you expect to arrive.', isNew: false },
+    { word: "JK", def: "Just Kidding — it was a joke", example: '"You\'re old! JK." — means they were just joking around.', isNew: false },
+    { word: "ASAP", def: "As Soon As Possible — do it quickly", example: '"Call me ASAP." — means call me right away.', isNew: false },
+    { word: "TY / TYSM", def: "Thank You / Thank You So Much", example: '"TYSM for the birthday card!" — means they really appreciate it.', isNew: false },
+    { word: "TLDR", def: "Too Long, Didn\'t Read — a short summary", example: '"TLDR: the meeting is moved to Friday." — means here\'s the quick version.', isNew: true },
+    { word: "IYKYK", def: "If You Know, You Know — an inside reference", example: '"That restaurant on 5th street, IYKYK." — means those who\'ve been there understand.', isNew: true },
+    { word: "W / L", def: "Win or Loss — something good happened (W) or bad (L)", example: '"Got free dessert — that\'s a W." — means that\'s a win.', isNew: true },
+    { word: "Periodt", def: "Period, end of discussion, that\'s final", example: '"Best grandma ever, periodt." — means no arguments, that\'s the truth.', isNew: true },
+  ],
+  social: [
+    { word: "Reel", def: "A short video (usually 15-90 seconds) on Instagram or Facebook", example: '"Did you see my Reel?" — means a short video they posted on social media.', isNew: false },
+    { word: "Story", def: "A photo or video that disappears after 24 hours on social media", example: '"I posted it on my Story." — means it\'ll be gone by tomorrow.', isNew: false },
+    { word: "Viral", def: "When content spreads rapidly and is seen by millions of people", example: '"That video went viral." — means millions of people saw and shared it.', isNew: false },
+    { word: "Feed", def: "The main scrolling page of posts on social media", example: '"It showed up in my feed." — means it appeared as they were scrolling.', isNew: false },
+    { word: "Influencer", def: "Someone with a large social media following who can affect people\'s opinions", example: '"She\'s a food influencer." — means she has many followers who trust her food recommendations.', isNew: false },
+    { word: "Hashtag", def: "A # symbol followed by a word, used to tag and find topics on social media", example: '"Add #FoodLover to your post." — means tag it so others interested in food can find it.', isNew: false },
+    { word: "Going Live", def: "Broadcasting live video in real-time on social media", example: '"I\'m going live at 3pm!" — means they\'ll be streaming a live video.', isNew: false },
+    { word: "Follow", def: "Subscribe to someone\'s social media page to see their posts", example: '"Follow me on Facebook." — means subscribe to see their updates.', isNew: false },
+    { word: "Algorithm", def: "The system that decides which posts you see in your feed", example: '"The algorithm keeps showing me cat videos." — means the system noticed they like cats.', isNew: false },
+    { word: "Content Creator", def: "Someone who makes videos, posts, or other material for social media", example: '"My grandson is a content creator." — means he makes videos or posts for a living.', isNew: false },
+    { word: "Like", def: "A button you tap to show you enjoy or approve of someone\'s post", example: '"I liked your photo." — means they tapped the heart or thumbs up on it.', isNew: false },
+    { word: "Share", def: "Sending someone else\'s post to your own friends or page", example: '"I shared that article on my page." — means they reposted it for their friends to see.', isNew: false },
+    { word: "Tag", def: "Mentioning someone by name in a post so they get notified", example: '"I tagged you in the photo." — means they linked your name to the picture.', isNew: false },
+    { word: "Profile", def: "Your personal page on social media with your photo, bio, and posts", example: '"Check out my profile." — means look at my personal social media page.', isNew: false },
+    { word: "Notification", def: "An alert from an app telling you something happened (like, comment, message)", example: '"I got a notification." — means the app alerted them about new activity.', isNew: false },
+    { word: "Scroll", def: "Moving up or down through content on a screen by swiping", example: '"I was scrolling through Facebook." — means they were swiping through posts.', isNew: false },
+    { word: "Comment", def: "A written response to someone\'s post on social media", example: '"Leave a comment on my photo." — means write a reply underneath the picture.', isNew: false },
+    { word: "Block", def: "Preventing someone from seeing your profile or contacting you", example: '"I blocked that scammer." — means they can no longer see or message you.', isNew: false },
+    { word: "Meme", def: "A funny image, video, or text that spreads across the internet", example: '"She sent me a hilarious meme." — means a funny picture with a joke on it.', isNew: false },
+    { word: "Podcast", def: "A series of audio episodes you can listen to on your phone, like a radio show on demand", example: '"I listen to a podcast about history." — means an internet audio show they subscribe to.', isNew: false },
+    { word: "FYP", def: "For You Page — TikTok\'s main feed of recommended videos", example: '"It ended up on my FYP." — means TikTok recommended it to them.', isNew: true },
+    { word: "Ratio", def: "When a reply gets more likes than the original post (usually a burn)", example: '"He got ratioed." — means someone\'s response was more popular than his post.', isNew: true },
+    { word: "Unfollow", def: "Stopping your subscription to someone\'s social media page", example: '"I unfollowed them — too many posts." — means they stopped seeing that person\'s content.', isNew: true },
+    { word: "Troll", def: "Someone who posts mean or annoying things on purpose to upset people", example: '"Don\'t respond, they\'re just a troll." — means that person is trying to provoke you.', isNew: true },
+    { word: "Clickbait", def: "A misleading headline designed to trick you into clicking on it", example: '"That article title is clickbait." — means the headline is exaggerated to get clicks.', isNew: true },
+  ]
+};
+
+// ============================================================
+// STATE
+// ============================================================
+
+let currentCategory = 'all';
+let currentMode = 'flashcard';
+let currentIndex = 0;
+let learned = new Set(JSON.parse(localStorage.getItem('psl_learned') || '[]'));
+let quizCorrect = 0;
+let quizTotal = 0;
+let filteredCards = [];
+
+function getAllCards() {
+  let cards = [];
+  for (const [cat, items] of Object.entries(LINGO)) {
+    items.forEach(item => cards.push({ ...item, category: cat }));
+  }
+  return cards;
+}
+
+function getFilteredCards() {
+  if (currentCategory === 'all') return getAllCards();
+  return (LINGO[currentCategory] || []).map(item => ({ ...item, category: currentCategory }));
+}
+
+function getCategoryLabel(cat) {
+  return { slang: 'Slang', tech: 'Tech', texting: 'Texting', social: 'Social Media' }[cat] || cat;
+}
+
+function getCategoryClass(cat) {
+  return { slang: 'cat-slang', tech: 'cat-tech', texting: 'cat-texting', social: 'cat-social' }[cat] || '';
+}
+
+// ============================================================
+// FLASHCARD MODE
+// ============================================================
+
+function renderCard() {
+  filteredCards = getFilteredCards();
+  if (filteredCards.length === 0) return;
+  if (currentIndex >= filteredCards.length) currentIndex = 0;
+  if (currentIndex < 0) currentIndex = filteredCards.length - 1;
+
+  const card = filteredCards[currentIndex];
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+
+  const catLabel = getCategoryLabel(card.category);
+  const catClass = getCategoryClass(card.category);
+  const newBadge = card.isNew ? '<span class="new-badge">NEW</span>' : '';
+
+  document.getElementById('frontCat').className = 'card-category ' + catClass;
+  document.getElementById('frontCat').innerHTML = catLabel + newBadge;
+  document.getElementById('frontWord').textContent = card.word;
+  document.getElementById('frontHint').textContent = learned.has(card.word) ? '(already learned)' : 'Tap to see definition';
+
+  document.getElementById('backCat').innerHTML = catLabel + newBadge;
+  document.getElementById('backWord').textContent = card.word;
+  document.getElementById('backDef').textContent = card.def;
+  document.getElementById('backExample').textContent = card.example;
+
+  const pct = filteredCards.length > 0 ? ((currentIndex + 1) / filteredCards.length * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Card ${currentIndex + 1} of ${filteredCards.length}`;
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  currentIndex++;
+  renderCard();
+}
+
+function prevCard() {
+  currentIndex--;
+  renderCard();
+}
+
+function markKnew() {
+  const card = filteredCards[currentIndex];
+  learned.add(card.word);
+  localStorage.setItem('psl_learned', JSON.stringify([...learned]));
+  updateStreak();
+  nextCard();
+}
+
+function markLearning() {
+  nextCard();
+}
+
+function updateStreak() {
+  document.getElementById('streakBadge').innerHTML = `&#128293; ${learned.size} learned`;
+}
+
+// ============================================================
+// QUIZ MODE
+// ============================================================
+
+function renderQuiz() {
+  filteredCards = getFilteredCards();
+  if (filteredCards.length < 4) {
+    document.getElementById('quizContainer').innerHTML = '<p style="text-align:center;padding:40px;color:#777">Need at least 4 words in this category for quiz mode.</p>';
+    return;
+  }
+
+  const all = getAllCards();
+  const card = filteredCards[Math.floor(Math.random() * filteredCards.length)];
+  
+  // Get 3 wrong answers from other cards
+  let wrongOptions = all.filter(c => c.word !== card.word);
+  wrongOptions = wrongOptions.sort(() => Math.random() - 0.5).slice(0, 3);
+  
+  let options = [{ def: card.def, correct: true }, ...wrongOptions.map(w => ({ def: w.def, correct: false }))];
+  options = options.sort(() => Math.random() - 0.5);
+
+  document.getElementById('quizWord').textContent = card.word;
+  document.getElementById('quizResult').className = 'quiz-result';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizNextBtn').style.display = 'none';
+  document.getElementById('quizScore').textContent = `Score: ${quizCorrect} / ${quizTotal}`;
+
+  const optionsEl = document.getElementById('quizOptions');
+  optionsEl.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt.def;
+    btn.onclick = () => handleQuizAnswer(btn, opt.correct, optionsEl, card);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function handleQuizAnswer(btn, isCorrect, container, card) {
+  quizTotal++;
+  const resultEl = document.getElementById('quizResult');
+
+  // Disable all options
+  container.querySelectorAll('.quiz-option').forEach(b => b.classList.add('disabled'));
+
+  if (isCorrect) {
+    quizCorrect++;
+    btn.classList.add('correct');
+    resultEl.className = 'quiz-result show correct-result';
+    resultEl.textContent = 'Correct! Nice one!';
+    learned.add(card.word);
+    localStorage.setItem('psl_learned', JSON.stringify([...learned]));
+    updateStreak();
+  } else {
+    btn.classList.add('wrong');
+    // Highlight correct answer
+    container.querySelectorAll('.quiz-option').forEach(b => {
+      if (b.textContent === card.def) b.classList.add('correct');
+    });
+    resultEl.className = 'quiz-result show wrong-result';
+    resultEl.textContent = `Not quite! "${card.word}" means: ${card.def}`;
+  }
+
+  document.getElementById('quizScore').textContent = `Score: ${quizCorrect} / ${quizTotal}`;
+  document.getElementById('quizNextBtn').style.display = 'block';
+}
+
+function nextQuizQuestion() {
+  renderQuiz();
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+
+function setCategory(cat) {
+  currentCategory = cat;
+  currentIndex = 0;
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.nav-tab[data-cat="${cat}"]`).classList.add('active');
+  if (currentMode === 'flashcard') renderCard();
+  else renderQuiz();
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('flashcardMode').classList.toggle('active', mode === 'flashcard');
+  document.getElementById('quizMode').classList.toggle('active', mode === 'quiz');
+  document.getElementById('flashcardContainer').style.display = mode === 'flashcard' ? 'block' : 'none';
+  document.getElementById('quizContainer').style.display = mode === 'quiz' ? 'block' : 'none';
+  if (mode === 'flashcard') renderCard();
+  else { quizCorrect = 0; quizTotal = 0; renderQuiz(); }
+}
+
+// KEYBOARD SUPPORT
+document.addEventListener('keydown', (e) => {
+  if (currentMode !== 'flashcard') return;
+  if (e.key === 'ArrowRight') nextCard();
+  if (e.key === 'ArrowLeft') prevCard();
+  if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+
+// SWIPE SUPPORT
+let touchStartX = 0;
+document.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, { passive: true });
+document.addEventListener('touchend', e => {
+  if (currentMode !== 'flashcard') return;
+  const diff = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(diff) > 60) {
+    if (diff > 0) prevCard();
+    else nextCard();
+  }
+});
+
+// INIT
+updateStreak();
+renderCard();
+</script>
+
+</body>
+</html>
